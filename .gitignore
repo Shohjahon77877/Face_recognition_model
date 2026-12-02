@@ -1,0 +1,27 @@
+# Face data: never push (consent + dataset licences)
+raw/
+data/
+public/
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.jpg
+*.jpeg
+*.png
+*.webp
+
+# Check images made by the helper scripts (they contain faces)
+check_*.jpg
+types_*.jpg
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Backups and downloads
+liveness_old.pt
+liveness_practice.pt
+threshold_old.json
+threshold_practice.json
