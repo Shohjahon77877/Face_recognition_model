@@ -22,6 +22,18 @@ def detect_face(bgr):
     f = max(faces, key=lambda r: r[2] * r[3])
     return tuple(int(v / s) for v in f[:4])
 
+def detect_faces(bgr, max_faces=4):
+    """Return a list of (x, y, w, h), biggest faces first."""
+    h, w = bgr.shape[:2]
+    s = 640 / w if w > 640 else 1.0
+    small = cv2.resize(bgr, (int(w * s), int(h * s))) if s < 1 else bgr
+    _yn.setInputSize((small.shape[1], small.shape[0]))
+    _, faces = _yn.detect(small)
+    if faces is None:
+        return []
+    faces = sorted(faces, key=lambda r: r[2] * r[3], reverse=True)[:max_faces]
+    return [tuple(int(v / s) for v in f[:4]) for f in faces]
+
 def crop_face(bgr, box):
     x, y, bw, bh = box
     cx, cy = x + bw / 2, y + bh / 2

@@ -26,6 +26,8 @@ face_since, shown, avg = None, None, None
 WAIT, N_MIN = 1.0, 5
 GREEN, RED, GREY = (0, 200, 0), (0, 0, 255), (220, 220, 220)
 last, fps = time.time(), 0.0
+cv2.namedWindow("Liveness", cv2.WINDOW_NORMAL)
+cv2.resizeWindow("Liveness", 640, 480)
 
 while True:
     frame = src.frame
